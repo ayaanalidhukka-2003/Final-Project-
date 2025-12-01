@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Laurier Marketplace</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top-nav">
+    <div class="logo">Laurier Marketplace</div>
+    <nav>
+        <button class="nav-link active" data-target="home">Home</button>
+        <button class="nav-link" data-target="messages">Messages</button>
+        <button class="nav-link" data-target="profile">Profile</button>
+        <button class="nav-link" data-target="my-listings">My Listings</button>
+        <button class="nav-link" data-target="sell">Sell</button>
+    </nav>
+</header>
+
+<main>
+    <!-- Home page -->
+    <section id="home" class="page active">
+        <h1>Browse Listings</h1>
+
+        <div class="filters">
+            <input type="text" id="searchInput" placeholder="Search by title...">
+            <select id="categoryFilter">
+                <option value="">All categories</option>
+                <option value="Textbooks">Textbooks</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Furniture">Furniture</option>
+                <option value="Clothing">Clothing</option>
+            </select>
+            <select id="sortFilter">
+                <option value="newest">Sort by newest</option>
+                <option value="priceLow">Price: Low to High</option>
+                <option value="priceHigh">Price: High to Low</option>
+            </select>
+        </div>
+
+        <div id="listingGrid" class="listing-grid">
+        </div>
+    </section>
+
+    <!-- Listing details and comment box -->
+    <section id="listing-details" class="page">
+        <button class="link back-link" onclick="goHome()">&larr; Back to listings</button>
+        <h1 id="detailTitle">Listing Title</h1>
+
+        <div class="details-layout">
+            <div class="details-main">
+                <img id="detailImage" class="detail-img">
+                <p><strong>Price:</strong> <span id="detailPrice"></span></p>
+                <p><strong>Seller:</strong> <span id="detailSeller"></span></p>
+                <p><strong>Description:</strong></p>
+                <p id="detailDescription">
+                    
+                </p>
+                <div class="detail-actions">
+                    <button class="secondary" id="messageSellerBtn">Message Seller</button>
+                    <button class="link" id="reportListingBtn">Report listing</button>
+                </div>
+            </div>
+
+            <aside class="comments-box">
+                <h2>Comments</h2>
+                <ul id="commentList">
+    
+                </ul>
+                <form id="commentForm">
+                    <textarea id="commentInput" rows="3" placeholder="Add a comment..."></textarea>
+                    <button type="submit" class="primary full-width">Post comment</button>
+                </form>
+            </aside>
+        </div>
+    </section>
+
+    <!-- Messages -->
+    <section id="messages" class="page">
+        <h1>Messages</h1>
+        <div class="messages-layout">
+            
+            <aside class="conversation-list">
+                <h2>Conversations</h2>
+                <ul id="conversationList"></ul>
+            </aside>
+    
+            <div class="chat-box">
+                <div class="chat-header" id="chatHeader">
+                    Select a conversation
+                </div>
+    
+                <div class="chat-messages" id="chatMessages"></div>
+    
+                <form id="chatForm" class="chat-input">
+                    <input type="text" id="chatInput" placeholder="Type a message...">
+                    <button type="submit" class="primary" id="sendMessageBtn">Send</button>
+                </form>
+            </div>
+        </div>
+    </section>    
+
+    <!-- Profile -->
+
+    
+    <section id="profile" class="page">
+        <h1>User Profile</h1>
+        <!-- When logged out-->
+
+        <div id="authSection">
+            <h2>Login</h2>
+            <form id="loginForm">
+                <label>Email (Laurier only)</label>
+                <input type="email" id="loginEmail" required>
+    
+                <label>Password</label>
+                <input type="password" id="loginPassword" required>
+    
+                <button type="submit" class="primary full-width">Login</button>
+            </form>
+
+            <h2>Create Account</h2>
+            <form id="registerForm">
+                <label>Full Name</label>
+                <input type="text" id="regName" required>
+    
+                <label>Laurier Email</label>
+                <input type="email" id="regEmail" required>
+    
+                <label>Student ID</label>
+                <input type="text" id="regId" required>
+    
+                <label>Password</label>
+                <input type="password" id="regPassword" required>
+    
+                <button type="submit" class="secondary full-width">Register</button>
+            </form>
+        </div>
+
+        <!-- When logged in-->
+        <div id="profileSection" style="display:none;">
+            <div class="profile-card">
+        
+                <!-- pfp -->
+                <div class="profile-picture-wrapper">
+                    <img id="profilePic" class="profile-picture" src="default-avatar.png" alt="Profile Picture">
+                    <input type="file" id="profilePicInput" accept="image/*" style="display:none;">
+                </div>
+                
+                <button id="changePicBtn" class="secondary">Change Photo</button>
+                
+                <h2 id="profileName"></h2>
+                <p class="profile-info-line">Email: <span id="profileEmail"></span></p>
+                <p class="profile-info-line">ID: <span id="profileStudent"></span></p>
+                
+
+        
+                <!-- profile bio -->
+                <label for="profileBio" class="bio-label">Bio:</label>
+                <textarea id="profileBio" rows="3" placeholder="Write something about yourself..."></textarea>
+        
+                <button id="saveProfileBtn" class="primary full-width">Save Profile</button>
+                <button id="logoutBtn" class="link">Logout</button>
+            </div>
+        </div>
+        
+
+        
+    </section>
+
+    <!-- Sell Page -->
+<section id="sell" class="page">
+    <h1>Create a New Listing</h1>
+
+    <form id="sellForm" class="sell-form" enctype="multipart/form-data">
+        <label>
+            Title
+            <input type="text" id="sellTitle" required>
+        </label>
+
+        <label>
+            Price
+            <input type="number" id="sellPrice" required>
+        </label>
+
+        <label>
+            Category
+            <select id="sellCategory" required>
+                <option value="">Select a category</option>
+                <option value="Textbooks">Textbooks</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Furniture">Furniture</option>
+                <option value="Clothing">Clothing</option>
+            </select>
+        </label>
+
+        <label>
+            Description
+            <textarea id="sellDescription" rows="4"></textarea>
+        </label>
+
+        <label>
+            Upload Image
+            <input type="file" id="sellImage" accept="image/*" required>
+        </label>
+
+        <button type="submit" class="primary full-width">Post Listing</button>
+    </form>
+</section>
+
+<!-- Listing Page-->
+
+<section id="my-listings" class="page">
+    <h1>My Listings</h1>
+    <div id="myListingsGrid" class="listing-grid"></div>
+</section>
+
+<div id="reportPopup">
+    <div class="report-box">
+        <h2>Report Listing</h2>
+        <p id="reportListingTitle">Listing: (title goes here)</p>
+
+        <select id="reportReason">
+            <option value="">Select a reason…</option>
+            <option value="Fraud">Scam / Fraud</option>
+            <option value="Inappropriate Content">Inappropriate Content</option>
+            <option value="Spam / Misleading">Spam </option>
+            <option value="Harassment / Abuse">Harassment / Abuse</option>
+        </select>
+
+        <textarea id="reportDescription" placeholder="Additional details (optional)..."></textarea>
+
+        <div class="report-buttons">
+            <button id="closeReportBtn">Cancel</button>
+            <button id="submitReportBtn">Submit</button>
+        </div>
+    </div>
+</div>
+
+
+  
+
+
+
+
+</main>
+
+<script src="Script.js"></script>
+</body>
+</html>
